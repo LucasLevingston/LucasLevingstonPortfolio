@@ -21,7 +21,7 @@ describe('getProjectIndexBySlug', () => {
   })
 
   it('finds the index of a project present in the en dataset', () => {
-    expect(getProjectIndexBySlug('consulta-facil')).toBe(1)
+    expect(getProjectIndexBySlug('saude-facil')).toBe(1)
   })
 
   it('returns -1 when the slug does not match any project', () => {
