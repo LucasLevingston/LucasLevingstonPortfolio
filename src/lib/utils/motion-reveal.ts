@@ -34,3 +34,17 @@ export function pageEnter() {
     transition: { duration: 0.5, ease: EASE_OUT },
   }
 }
+
+export function scrollSlide(from: 'left' | 'right') {
+  return {
+    initial: { opacity: 0, x: from === 'left' ? -64 : 64 },
+    whileInView: { opacity: 1, x: 0 },
+    // 'some': seções mais altas que a tela nunca atingiriam uma fração visível.
+    viewport: {
+      once: true,
+      amount: 'some' as const,
+      margin: '0px 0px -80px 0px',
+    },
+    transition: { duration: 0.6, ease: EASE_OUT },
+  }
+}
