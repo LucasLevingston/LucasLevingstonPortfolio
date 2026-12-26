@@ -8,8 +8,8 @@ export const formationDataBr: FormationType[] = [
     startsDate: 'Outubro/2025',
     endsDate: 'Fevereiro/2026',
     duration: '4 meses',
-    currentStatus: formationStatus.IN_PROGRESS,
-    graduated: false,
+    currentStatus: formationStatus.COMPLETED,
+    graduated: true,
   },
   {
     title: 'Graduação em Ciências da Computação',
@@ -41,8 +41,8 @@ export const formationDataEn: FormationType[] = [
     startsDate: 'October/2025',
     endsDate: 'February/2026',
     duration: '4 months',
-    currentStatus: formationStatus.IN_PROGRESS,
-    graduated: false,
+    currentStatus: formationStatus.COMPLETED,
+    graduated: true,
   },
   {
     title: 'Bachelor’s Degree in Computer Science',
