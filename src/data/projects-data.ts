@@ -49,12 +49,12 @@ export const projectsDataBr: ProjectType[] = [
     images: projectImages.expertgp,
   },
   {
-    title: 'Consulta Fácil',
+    title: 'Saúde Fácil',
     favorite: true,
     description:
       'Plataforma fullstack para agendamento e gerenciamento de consultas da área da saúde.',
     about:
-      'O Consulta Fácil começou como uma aplicação monolítica utilizando Next.js com API integrada e evoluiu para uma arquitetura desacoplada com frontend em Next.js e backend em Spring Boot. O sistema foi projetado para oferecer escalabilidade, segurança e alta performance no gerenciamento de consultas médicas.',
+      'O Saúde Fácil (antes Consulta Fácil) começou como uma aplicação monolítica utilizando Next.js com API integrada e evoluiu para uma arquitetura desacoplada com frontend em Next.js e backend em Spring Boot. O sistema foi projetado para oferecer escalabilidade, segurança e alta performance no gerenciamento de consultas médicas.',
     technologies: [
       'nextjs',
       'react',
@@ -79,7 +79,7 @@ export const projectsDataBr: ProjectType[] = [
       'nextauth',
       'nodejs',
     ],
-    images: projectImages.consultaFacil,
+    images: projectImages.saudeFacil,
     link: 'https://consulta-facil-next.vercel.app/',
     repositoryUrl: 'https://github.com/LucasLevingston/consulta-facil',
     frontEndRepositoryUrl: 'https://github.com/LucasLevingston/consulta-facil',
@@ -87,7 +87,7 @@ export const projectsDataBr: ProjectType[] = [
       'https://github.com/LucasLevingston/consulta-facil-api',
     showEvolution: true,
     isDeveloping: true,
-    thumbnail: projectImages.consultaFacil[4],
+    thumbnail: projectImages.saudeFacil[0],
     versions: [
       {
         name: 'Versão 1.0 - Monolítica',
@@ -130,7 +130,7 @@ export const projectsDataBr: ProjectType[] = [
       },
       {
         name: 'Versão 2.0 - Arquitetura Desacoplada',
-        images: [projectImages.consultaFacil[4]],
+        images: projectImages.saudeFacil,
         description:
           'Refatoração completa da aplicação separando frontend e backend, utilizando Spring Boot para maior escalabilidade e organização.',
         technologies: [
@@ -1071,12 +1071,12 @@ export const projectsDataEn: ProjectType[] = [
   },
 
   {
-    title: 'Consulta Fácil',
+    title: 'Saúde Fácil',
     favorite: true,
     description:
       'Fullstack healthcare appointment scheduling and management platform.',
     about:
-      'Consulta Fácil started as a monolithic application using Next.js with an integrated API and evolved into a decoupled architecture with a Next.js frontend and Spring Boot backend. The system was designed to provide scalability, security, and high performance for healthcare appointment management.',
+      'Saúde Fácil (formerly Consulta Fácil) started as a monolithic application using Next.js with an integrated API and evolved into a decoupled architecture with a Next.js frontend and Spring Boot backend. The system was designed to provide scalability, security, and high performance for healthcare appointment management.',
     technologies: [
       'nextjs',
       'react',
@@ -1101,7 +1101,7 @@ export const projectsDataEn: ProjectType[] = [
       'nextauth',
       'nodejs',
     ],
-    images: projectImages.consultaFacil,
+    images: projectImages.saudeFacil,
     link: 'https://consulta-facil-next.vercel.app/',
     repositoryUrl: 'https://github.com/LucasLevingston/consulta-facil',
     frontEndRepositoryUrl: 'https://github.com/LucasLevingston/consulta-facil',
@@ -1109,7 +1109,7 @@ export const projectsDataEn: ProjectType[] = [
       'https://github.com/LucasLevingston/consulta-facil-api',
     showEvolution: true,
     isDeveloping: true,
-    thumbnail: projectImages.consultaFacil[4],
+    thumbnail: projectImages.saudeFacil[0],
     versions: [
       {
         name: 'Version 1.0 - Monolithic',
@@ -1152,7 +1152,7 @@ export const projectsDataEn: ProjectType[] = [
       },
       {
         name: 'Version 2.0 - Decoupled Architecture',
-        images: [projectImages.consultaFacil[4]],
+        images: projectImages.saudeFacil,
         description:
           'Complete refactor separating frontend and backend, using Spring Boot for better scalability and organization.',
         technologies: [

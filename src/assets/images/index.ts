@@ -38,7 +38,6 @@ import consultaFacil1 from './consultaFacil/consultafacil1.png'
 import consultaFacil2 from './consultaFacil/consultafacil2.png'
 import consultaFacil3 from './consultaFacil/consultafacil3.png'
 import consultaFacil4 from './consultaFacil/consultafacil4.png'
-import consultaFacil5 from './consultaFacil/consultafacil5.png'
 import expertgp1 from './expertgp/expertgp1.png'
 import expertgp2 from './expertgp/expertgp2.png'
 import expertgp3 from './expertgp/expertgp3.png'
@@ -95,6 +94,11 @@ import rotaFinanceira8 from './rotaFinanceira/rotaFinanceira8.png'
 import rotaFinanceira9 from './rotaFinanceira/rotaFinanceira9.png'
 import rotaFinanceira10 from './rotaFinanceira/rotaFinanceira10.png'
 import rotaFinanceira11 from './rotaFinanceira/rotaFinanceira11.png'
+import saudeFacil1 from './saudeFacil/saudefacil1.png'
+import saudeFacil2 from './saudeFacil/saudefacil2.png'
+import saudeFacil3 from './saudeFacil/saudefacil3.png'
+import saudeFacil4 from './saudeFacil/saudefacil4.png'
+import saudeFacil5 from './saudeFacil/saudefacil5.png'
 import sercomp1 from './sercomp/sercomp1.png'
 import sercomp2 from './sercomp/sercomp2.png'
 import sercomp3 from './sercomp/sercomp3.png'
@@ -175,7 +179,13 @@ export const projectImages = {
     consultaFacil2.src,
     consultaFacil3.src,
     consultaFacil4.src,
-    consultaFacil5.src,
+  ],
+  saudeFacil: [
+    saudeFacil1.src,
+    saudeFacil2.src,
+    saudeFacil3.src,
+    saudeFacil4.src,
+    saudeFacil5.src,
   ],
   expertgp: [
     expertgp1.src,
