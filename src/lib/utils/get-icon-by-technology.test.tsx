@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { getIconByTechnology } from './get-icon-by-technology'
@@ -53,7 +54,7 @@ describe('getIconByTechnology', () => {
     )
   })
 
-  it('returns a hardcoded svg url for orval, stripe, zod and vite', () => {
+  it('returns a hardcoded svg url for orval, stripe and zod', () => {
     expect(getIconByTechnology('orval').svg).toBe(
       'https://orval.dev/images/emblem.svg'
     )
@@ -61,9 +62,6 @@ describe('getIconByTechnology', () => {
       'https://b.stripecdn.com/manage-statics-srv/assets/public/favicon.ico'
     )
     expect(getIconByTechnology('zod').svg).toBe('https://v3.zod.dev/logo.svg')
-    expect(getIconByTechnology('vite').svg).toBe(
-      'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg'
-    )
   })
 
   it('returns the nextauth svg for the nextauth key (not the misspelled nexauth)', () => {
@@ -148,6 +146,27 @@ describe('getIconByTechnology', () => {
 
     render(getIconByTechnology('javafx').element)
     expect(screen.getByText('FX')).toBeInTheDocument()
+  })
+
+  it('only uses devicon classes that exist in the bundled stylesheet', () => {
+    const css = readFileSync('public/devicon/devicon.min.css', 'utf8')
+    const source = ['technology-data', 'projects-data']
+      .map(file => readFileSync(`src/data/${file}.ts`, 'utf8'))
+      .join('\n')
+    const listed = [...source.matchAll(/technologies: \[([^\]]*)\]/g)].flatMap(
+      match => [...match[1].matchAll(/'([^']+)'/g)].map(key => key[1])
+    )
+    const declared = [...source.matchAll(/value: '([^']+)'/g)].map(m => m[1])
+
+    const missing = [...new Set([...declared, ...listed])].filter(key => {
+      const [className] =
+        getIconByTechnology(key).iconClassName?.split(' ') ?? []
+      return (
+        className?.startsWith('devicon-') && !css.includes(`.${className}:`)
+      )
+    })
+
+    expect(missing).toEqual([])
   })
 
   it('falls back to a generic devicon class for unknown technologies', () => {
