@@ -22,7 +22,7 @@ export function ProjectVersionTabs({
       <div className="mb-3 flex items-center gap-2">
         <GitBranch className="h-4 w-4 !text-mainColor" />
         <h4 className="font-semibold text-foreground text-sm">
-          {t('projectEvolution')}
+          {t('projectCard.projectEvolution')}
         </h4>
       </div>
       <Tabs onValueChange={setSelectedVersion} value={selectedVersion}>

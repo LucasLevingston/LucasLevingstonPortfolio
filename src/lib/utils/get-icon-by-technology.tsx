@@ -47,7 +47,7 @@ export const getIconByTechnology = (
       }
     case 'scrum':
       return {
-        element: <DiScrum className={'text-lightBlue '} />,
+        element: <DiScrum className="text-3xl text-lightBlue" />,
       }
     case 'rest':
       return {
@@ -89,9 +89,9 @@ export const getIconByTechnology = (
       }
 
     case 'vite':
-      return {
-        svg: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg',
-      }
+      return { iconClassName: 'devicon-vitejs-plain colored' }
+    case 'tanstack-query':
+    case 'react-query':
     case 'tanstackquery':
       return {
         svg: tanstackquerySVG,
@@ -117,9 +117,7 @@ export const getIconByTechnology = (
     case 'githubactions':
       return { iconClassName: 'devicon-githubactions-plain colored' }
     case 'biome':
-      return {
-        svg: 'https://biomejs.dev/img/logo.svg',
-      }
+      return { iconClassName: 'devicon-biome-original colored' }
     case 'nativewind':
       return {
         element: (
@@ -195,21 +193,44 @@ export const getIconByTechnology = (
     case 'springboot':
       return { iconClassName: 'devicon-spring-plain colored' }
     case 'spring-security':
-      return {
-        svg: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg',
-      }
+      return { iconClassName: 'devicon-spring-original colored' }
     case 'awss3':
       return {
-        svg: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg',
+        iconClassName: 'devicon-amazonwebservices-plain-wordmark colored',
       }
     case 'vercel':
-      return {
-        svg: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg',
-        iconClassName: 'dark:invert',
-      }
+      return { iconClassName: 'devicon-vercel-original' }
     case 'render':
       return {
         svg: rendersvg,
+      }
+    case 'react-router-dom':
+      return { iconClassName: 'devicon-reactrouter-plain colored' }
+    case 'custom-hooks':
+      return {
+        element: (
+          <p className="cursor-default text-xl font-bold text-lightBlue">
+            HOOK
+          </p>
+        ),
+      }
+    case 'audio-recording':
+      return {
+        element: (
+          <p className="cursor-default text-xl font-bold text-lightBlue">REC</p>
+        ),
+      }
+    case 'transcription':
+      return {
+        element: (
+          <p className="cursor-default text-xl font-bold text-lightBlue">STT</p>
+        ),
+      }
+    case 'embeddings':
+      return {
+        element: (
+          <p className="cursor-default text-xl font-bold text-lightBlue">EMB</p>
+        ),
       }
     default:
       return {
