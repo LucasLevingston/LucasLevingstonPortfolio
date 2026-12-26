@@ -16,12 +16,12 @@ export const userBr: UserType = {
   completName: 'Lucas Levingston Araújo Gadelha Medeiros',
   description: `
   Desenvolvedor Full-Stack com <span class="highlight">3 anos de experiência com desenvolvimento Full-Stack</span>. 
-  Graduado em <span class="highlight">Ciência da Computação pela UEPB</span> e pós-graduando em 
+  Graduado em <span class="highlight">Ciência da Computação pela UEPB</span> e pós-graduado em 
   <span class="highlight">Desenvolvimento Web pela Faculeste</span>.
 `,
   professionalProfile: `
 Desenvolvedor Full-Stack com <span class="highlight">3 anos de experiência com desenvolvimento Full-Stack</span>. 
-Graduado em <span class="highlight">Ciência da Computação pela UEPB</span> e pós-graduando em 
+Graduado em <span class="highlight">Ciência da Computação pela UEPB</span> e pós-graduado em 
 <span class="highlight">Desenvolvimento Web pela Faculeste</span>.
 <br/>
 Atuação com <span class="highlight">React, Next.js, Node.js, Prisma, PostgreSQL, MongoDB, Fastify, TypeScript, Tailwind, Docker e AWS</span>, 
@@ -72,9 +72,9 @@ export const userEn: UserType = {
   name: 'Lucas Levingston',
   completName: 'Lucas Levingston Araújo Gadelha Medeiros',
   description: `  Full-Stack Developer with <span class="highlight">3 years of experience with Full-Stack development</span>. 
-  Graduated in <span class="highlight">Computer Science from UEPB</span> and currently pursuing a postgraduate degree in    <span class="highlight">Web Development at Faculeste</span>.`,
+  Graduated in <span class="highlight">Computer Science from UEPB</span> and holds a postgraduate degree in <span class="highlight">Web Development at Faculeste</span>.`,
   professionalProfile: `Full-Stack Developer with <span class="highlight">3 years of experience with Full-Stack development</span>. 
-Graduated in <span class="highlight">Computer Science from UEPB</span> and currently pursuing a postgraduate degree in  <span class="highlight">Web Development at Faculeste</span>. <br/>
+Graduated in <span class="highlight">Computer Science from UEPB</span> and holds a postgraduate degree in <span class="highlight">Web Development at Faculeste</span>. <br/>
 Working with <span class="highlight">React, Next.js, Node.js, Prisma, PostgreSQL, MongoDB, Fastify, TypeScript, Tailwind, Docker, and AWS</span>, 
 with expertise in <span class="highlight">architecture, testing, version control, CI/CD, and Scrum</span>. <br/>
 Experience in <span class="highlight">complete, scalable, production-ready systems</span>, focusing on <span class="highlight">quality, security, performance, and delivery predictability</span>. Strong expertise in  <span class="highlight">Clean Code, SOLID, software architectures, documentation, automated pipelines</span>, 
