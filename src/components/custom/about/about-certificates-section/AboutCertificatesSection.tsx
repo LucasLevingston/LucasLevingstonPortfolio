@@ -32,6 +32,11 @@ export function AboutCertificatesSection({
     certificate,
   } = useAboutCertificatesSection(certificates)
 
+  const gallery = certificates.map(cert => ({
+    alt: cert.title,
+    src: cert.image,
+  }))
+
   return (
     <Section.Root id={t('about.certificatesTitle')}>
       <Section.Title className="flex items-center gap-3 text-xl font-semibold text-foreground">
@@ -90,9 +95,14 @@ export function AboutCertificatesSection({
               {certificate.image ? (
                 <Carousel className="mx-auto w-full max-w-md" setApi={setApi}>
                   <CarouselContent>
-                    {certificates.map(cert => (
+                    {certificates.map((cert, index) => (
                       <CarouselItem key={cert.title}>
-                        <ImageViewer alt={cert.title} src={cert.image}>
+                        <ImageViewer
+                          alt={cert.title}
+                          gallery={gallery}
+                          index={index}
+                          src={cert.image}
+                        >
                           <div
                             className={cn(
                               'relative aspect-[4/3] w-full overflow-hidden',

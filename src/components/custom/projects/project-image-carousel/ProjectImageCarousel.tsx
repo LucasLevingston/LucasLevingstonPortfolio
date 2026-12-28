@@ -21,17 +21,27 @@ export function ProjectImageCarousel({
   const { currentImage, setCurrentImage, api, setApi, pagination } =
     useProjectImageCarousel(images, paginationImages)
 
+  const gallery = images.map((image, index) => ({
+    alt: `Screenshot ${index + 1}`,
+    src: image || '/placeholder.svg',
+  }))
+
   return (
     <Carousel setApi={setApi}>
-      <CarouselContent className="h-full w-[500px]">
+      <CarouselContent className="h-full">
         {images.map((image, index) =>
           isMobile ? (
-            <CarouselItem className="flex justify-center" key={index}>
+            <CarouselItem
+              className="flex justify-center sm:basis-[min(500px,100%)]"
+              key={index}
+            >
               <ImageViewer
                 alt={`Screenshot ${index + 1}`}
+                gallery={gallery}
+                index={index}
                 src={image || '/placeholder.svg'}
               >
-                <PhoneFrame>
+                <PhoneFrame className="h-auto w-full max-w-[min(265px,38dvh)]">
                   <Image
                     alt={`Screenshot ${index + 1}`}
                     className="object-cover"
@@ -43,10 +53,12 @@ export function ProjectImageCarousel({
               </ImageViewer>
             </CarouselItem>
           ) : (
-            <CarouselItem key={index}>
+            <CarouselItem className="sm:basis-[min(500px,100%)]" key={index}>
               <DesktopFrame>
                 <ImageViewer
                   alt={`Screenshot ${index + 1}`}
+                  gallery={gallery}
+                  index={index}
                   src={image || '/placeholder.svg'}
                 >
                   <Image
