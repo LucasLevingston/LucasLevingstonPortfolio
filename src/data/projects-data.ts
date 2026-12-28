@@ -83,8 +83,7 @@ export const projectsDataBr: ProjectType[] = [
     link: 'https://consulta-facil-next.vercel.app/',
     repositoryUrl: 'https://github.com/LucasLevingston/saude-facil',
     frontEndRepositoryUrl: 'https://github.com/LucasLevingston/saude-facil',
-    backEndRepositoryUrl:
-      'https://github.com/LucasLevingston/saude-facil-api',
+    backEndRepositoryUrl: 'https://github.com/LucasLevingston/saude-facil-api',
     showEvolution: true,
     isDeveloping: true,
     thumbnail: projectImages.saudeFacil[0],
@@ -1105,8 +1104,7 @@ export const projectsDataEn: ProjectType[] = [
     link: 'https://consulta-facil-next.vercel.app/',
     repositoryUrl: 'https://github.com/LucasLevingston/saude-facil',
     frontEndRepositoryUrl: 'https://github.com/LucasLevingston/saude-facil',
-    backEndRepositoryUrl:
-      'https://github.com/LucasLevingston/saude-facil-api',
+    backEndRepositoryUrl: 'https://github.com/LucasLevingston/saude-facil-api',
     showEvolution: true,
     isDeveloping: true,
     thumbnail: projectImages.saudeFacil[0],
