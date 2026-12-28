@@ -111,4 +111,45 @@ describe('ImageViewer', () => {
     appendSpy.mockRestore()
     clickSpy.mockRestore()
   })
+
+  it('steps to the next and previous images of the gallery', async () => {
+    const user = userEvent.setup()
+    const gallery = [
+      { alt: 'First', src: '/1.png' },
+      { alt: 'Second', src: '/2.png' },
+    ]
+    render(
+      <ImageViewer alt="First" gallery={gallery} index={0} src="/1.png">
+        <span>Open image</span>
+      </ImageViewer>
+    )
+    await user.click(screen.getByText('Open image'))
+    const previous = screen.getByLabelText('Previous image')
+    const next = screen.getByLabelText('Next image')
+    expect(previous).toHaveAttribute('aria-disabled', 'true')
+
+    await user.click(next)
+    expect(screen.getByAltText('Second')).toHaveAttribute('src', '/2.png')
+    expect(screen.getByText('2 / 2')).toBeInTheDocument()
+    expect(next).toHaveAttribute('aria-disabled', 'true')
+
+    await user.keyboard('{ArrowLeft}')
+    expect(screen.getByAltText('First')).toBeInTheDocument()
+
+    await user.keyboard('{ArrowRight}{Escape}')
+    await user.click(screen.getByText('Open image'))
+    expect(screen.getByText('1 / 2')).toBeInTheDocument()
+  })
+
+  it('hides the navigation when there is a single image', async () => {
+    const user = userEvent.setup()
+    render(
+      <ImageViewer alt="Screenshot" src="/img.png">
+        <span>Open image</span>
+      </ImageViewer>
+    )
+    await user.click(screen.getByText('Open image'))
+
+    expect(screen.queryByLabelText('Next image')).not.toBeInTheDocument()
+  })
 })

@@ -1,4 +1,5 @@
 import { Download, RotateCw, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { useCallback } from 'react'
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch'
 import { CustomButton } from '@/components/custom/custom-button'
 import {
@@ -9,12 +10,31 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils/cn'
+import { ImageViewerNavigation } from './ImageViewerNavigation'
 import type { ImageViewerProps } from './image-viewer.types'
+import { useImageGallery } from './use-image-gallery'
 import { useImageViewer } from './use-image-viewer'
 
 const BUTTON_CLASS_NAME = 'h-10 min-w-10 px-2 sm:px-3'
 
-export function ImageViewer({ src, alt, children }: ImageViewerProps) {
+export function ImageViewer({
+  src,
+  alt,
+  gallery,
+  index,
+  children,
+}: ImageViewerProps) {
+  const {
+    current,
+    index: currentIndex,
+    total,
+    hasPrevious,
+    hasNext,
+    goToPrevious,
+    goToNext,
+    resetIndex,
+    handleKeyDown,
+  } = useImageGallery({ src, alt }, gallery, index)
   const {
     rotation,
     isOpen,
@@ -32,11 +52,20 @@ export function ImageViewer({ src, alt, children }: ImageViewerProps) {
     scale,
     handleTransform,
     handleDoubleClick,
-  } = useImageViewer(src, alt)
+  } = useImageViewer(current.src, current.alt)
   const maxScale = layout?.maxScale ?? 4
+  const handleOpenChange = useCallback(
+    (open: boolean) => {
+      if (open) {
+        resetIndex()
+      }
+      setIsOpen(open)
+    },
+    [resetIndex, setIsOpen]
+  )
 
   return (
-    <Dialog onOpenChange={setIsOpen} open={isOpen}>
+    <Dialog onOpenChange={handleOpenChange} open={isOpen}>
       <DialogTrigger asChild>
         <button
           className={cn(
@@ -57,8 +86,9 @@ export function ImageViewer({ src, alt, children }: ImageViewerProps) {
           // The toolbar has its own close button.
           '[&>button:last-child]:hidden'
         )}
+        onKeyDown={handleKeyDown}
       >
-        <DialogTitle className="sr-only">{alt}</DialogTitle>
+        <DialogTitle className="sr-only">{current.alt}</DialogTitle>
         <TransformWrapper
           centerOnInit
           centerZoomedOut
@@ -154,12 +184,12 @@ export function ImageViewer({ src, alt, children }: ImageViewerProps) {
                 {/* The original file is needed for sharp zoom and natural size */}
                 {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: load */}
                 <img
-                  alt={alt}
+                  alt={current.alt}
                   className="max-w-none shrink-0 select-none"
                   draggable={false}
                   height={layout?.image.height}
                   onLoad={handleImageLoad}
-                  src={src || '/placeholder.svg'}
+                  src={current.src || '/placeholder.svg'}
                   style={{
                     ...(layout?.image ?? { visibility: 'hidden' }),
                     transform: `rotate(${rotation}deg)`,
@@ -170,6 +200,16 @@ export function ImageViewer({ src, alt, children }: ImageViewerProps) {
             </TransformComponent>
           </div>
         </TransformWrapper>
+        {total > 1 && (
+          <ImageViewerNavigation
+            hasNext={hasNext}
+            hasPrevious={hasPrevious}
+            index={currentIndex}
+            onNext={goToNext}
+            onPrevious={goToPrevious}
+            total={total}
+          />
+        )}
       </DialogContent>
     </Dialog>
   )

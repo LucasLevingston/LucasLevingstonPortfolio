@@ -21,6 +21,11 @@ export function ProjectImageCarousel({
   const { currentImage, setCurrentImage, api, setApi, pagination } =
     useProjectImageCarousel(images, paginationImages)
 
+  const gallery = images.map((image, index) => ({
+    alt: `Screenshot ${index + 1}`,
+    src: image || '/placeholder.svg',
+  }))
+
   return (
     <Carousel setApi={setApi}>
       <CarouselContent className="h-full">
@@ -32,6 +37,8 @@ export function ProjectImageCarousel({
             >
               <ImageViewer
                 alt={`Screenshot ${index + 1}`}
+                gallery={gallery}
+                index={index}
                 src={image || '/placeholder.svg'}
               >
                 <PhoneFrame className="h-auto w-full max-w-[min(265px,38dvh)]">
@@ -50,6 +57,8 @@ export function ProjectImageCarousel({
               <DesktopFrame>
                 <ImageViewer
                   alt={`Screenshot ${index + 1}`}
+                  gallery={gallery}
+                  index={index}
                   src={image || '/placeholder.svg'}
                 >
                   <Image

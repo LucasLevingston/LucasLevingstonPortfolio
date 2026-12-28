@@ -8,7 +8,9 @@ export function useImageViewer(src: string, alt: string) {
   const [isOpen, setOpenState] = useState(false)
   const [stage, setStage] = useState<HTMLDivElement | null>(null)
   const [stageSize, setStageSize] = useState<Size | null>(null)
-  const [naturalSize, setNaturalSize] = useState<Size | null>(null)
+  const [natural, setNatural] = useState<(Size & { src: string }) | null>(null)
+  // The size of the previous image must not be used to lay out the next one.
+  const naturalSize = natural?.src === src ? natural : null
   // The wrapper's render-prop state does not re-render on zoom, so the scale
   // is mirrored here to keep the percentage and buttons up to date.
   const [scale, setScale] = useState(1)
@@ -44,24 +46,32 @@ export function useImageViewer(src: string, alt: string) {
   const handleImageLoad = useCallback(
     (event: React.SyntheticEvent<HTMLImageElement>) => {
       const { naturalWidth: width, naturalHeight: height } = event.currentTarget
-      setNaturalSize(current =>
-        current?.width === width && current.height === height
+      setNatural(current =>
+        current?.src === src &&
+        current.width === width &&
+        current.height === height
           ? current
-          : { width, height }
+          : { src, width, height }
       )
     },
-    []
+    [src]
   )
 
   const layout = getImageLayout(naturalSize, stageSize, rotation)
+  // Includes the image, so two of the same size don't share the zoom.
   const layoutKey = layout
-    ? `${layout.box.width}x${layout.box.height}`
-    : 'loading'
+    ? `${src}-${layout.box.width}x${layout.box.height}`
+    : `${src}-loading`
 
   // A new fitted size remounts the wrapper, which starts again at 100%.
   useEffect(() => {
     setScale(1)
   }, [layoutKey, isOpen])
+
+  // Each image starts upright.
+  useEffect(() => {
+    setRotation(0)
+  }, [src])
 
   const handleTransform = useCallback(
     (_: unknown, state: { scale: number }) => setScale(state.scale),
