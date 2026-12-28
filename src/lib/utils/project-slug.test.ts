@@ -7,7 +7,7 @@ describe('getProjectSlug', () => {
   })
 
   it('slugifies a title with spaces and accents', () => {
-    expect(getProjectSlug('Consulta Fácil')).toBe('consulta-facil')
+    expect(getProjectSlug('Saúde Fácil')).toBe('saude-facil')
   })
 
   it('returns an empty string for an empty title', () => {

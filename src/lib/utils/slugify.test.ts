@@ -7,7 +7,7 @@ describe('slugify', () => {
   })
 
   it('strips accented characters down to their base letters', () => {
-    expect(slugify('Consulta Fácil')).toBe('consulta-facil')
+    expect(slugify('Saúde Fácil')).toBe('saude-facil')
   })
 
   it('removes special characters', () => {
