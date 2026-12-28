@@ -84,6 +84,10 @@ const Carousel = React.forwardRef<
 
     const handleKeyDown = React.useCallback(
       (event: React.KeyboardEvent<HTMLDivElement>) => {
+        // Portals (the image viewer dialog) bubble keys through React.
+        if (!event.currentTarget.contains(event.target as Node)) {
+          return
+        }
         if (event.key === 'ArrowLeft') {
           event.preventDefault()
           scrollPrev()
