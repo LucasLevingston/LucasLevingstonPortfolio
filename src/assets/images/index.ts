@@ -34,10 +34,6 @@ import codeplay4 from './codeplay/codeplay4.png'
 import codeplay5 from './codeplay/codeplay5.png'
 import codeplay6 from './codeplay/codeplay6.png'
 import codeplay7 from './codeplay/codeplay7.png'
-import consultaFacil1 from './consultaFacil/consultafacil1.png'
-import consultaFacil2 from './consultaFacil/consultafacil2.png'
-import consultaFacil3 from './consultaFacil/consultafacil3.png'
-import consultaFacil4 from './consultaFacil/consultafacil4.png'
 import expertgp1 from './expertgp/expertgp1.png'
 import expertgp2 from './expertgp/expertgp2.png'
 import expertgp3 from './expertgp/expertgp3.png'
@@ -99,6 +95,10 @@ import saudeFacil2 from './saudeFacil/saudefacil2.png'
 import saudeFacil3 from './saudeFacil/saudefacil3.png'
 import saudeFacil4 from './saudeFacil/saudefacil4.png'
 import saudeFacil5 from './saudeFacil/saudefacil5.png'
+import saudeFacilV1_1 from './saudeFacilV1/saudefacilv1-1.png'
+import saudeFacilV1_2 from './saudeFacilV1/saudefacilv1-2.png'
+import saudeFacilV1_3 from './saudeFacilV1/saudefacilv1-3.png'
+import saudeFacilV1_4 from './saudeFacilV1/saudefacilv1-4.png'
 import sercomp1 from './sercomp/sercomp1.png'
 import sercomp2 from './sercomp/sercomp2.png'
 import sercomp3 from './sercomp/sercomp3.png'
@@ -174,11 +174,11 @@ export const projectImages = {
     sercomp5.src,
   ],
   gymEvolution: [GymEvolution1.src, GymEvolution2.src, GymEvolution3.src],
-  consultaFacil: [
-    consultaFacil1.src,
-    consultaFacil2.src,
-    consultaFacil3.src,
-    consultaFacil4.src,
+  saudeFacilV1: [
+    saudeFacilV1_1.src,
+    saudeFacilV1_2.src,
+    saudeFacilV1_3.src,
+    saudeFacilV1_4.src,
   ],
   saudeFacil: [
     saudeFacil1.src,

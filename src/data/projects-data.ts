@@ -54,7 +54,7 @@ export const projectsDataBr: ProjectType[] = [
     description:
       'Plataforma fullstack para agendamento e gerenciamento de consultas da área da saúde.',
     about:
-      'O Saúde Fácil (antes Consulta Fácil) começou como uma aplicação monolítica utilizando Next.js com API integrada e evoluiu para uma arquitetura desacoplada com frontend em Next.js e backend em Spring Boot. O sistema foi projetado para oferecer escalabilidade, segurança e alta performance no gerenciamento de consultas médicas.',
+      'O Saúde Fácil começou como uma aplicação monolítica utilizando Next.js com API integrada e evoluiu para uma arquitetura desacoplada com frontend em Next.js e backend em Spring Boot. O sistema foi projetado para oferecer escalabilidade, segurança e alta performance no gerenciamento de consultas de profissionais da área da saúde.',
     technologies: [
       'nextjs',
       'react',
@@ -83,8 +83,7 @@ export const projectsDataBr: ProjectType[] = [
     link: 'https://consulta-facil-next.vercel.app/',
     repositoryUrl: 'https://github.com/LucasLevingston/consulta-facil',
     frontEndRepositoryUrl: 'https://github.com/LucasLevingston/consulta-facil',
-    backEndRepositoryUrl:
-      'https://github.com/LucasLevingston/consulta-facil-api',
+    backEndRepositoryUrl: 'https://github.com/LucasLevingston/consulta-facil-api',
     showEvolution: true,
     isDeveloping: true,
     thumbnail: projectImages.saudeFacil[0],
@@ -122,10 +121,10 @@ export const projectsDataBr: ProjectType[] = [
         startsDate: '2025-01-01',
         endsDate: '2026-01-01',
         images: [
-          projectImages.consultaFacil[0],
-          projectImages.consultaFacil[1],
-          projectImages.consultaFacil[2],
-          projectImages.consultaFacil[3],
+          projectImages.saudeFacilV1[0],
+          projectImages.saudeFacilV1[1],
+          projectImages.saudeFacilV1[2],
+          projectImages.saudeFacilV1[3],
         ],
       },
       {
@@ -1076,7 +1075,7 @@ export const projectsDataEn: ProjectType[] = [
     description:
       'Fullstack healthcare appointment scheduling and management platform.',
     about:
-      'Saúde Fácil (formerly Consulta Fácil) started as a monolithic application using Next.js with an integrated API and evolved into a decoupled architecture with a Next.js frontend and Spring Boot backend. The system was designed to provide scalability, security, and high performance for healthcare appointment management.',
+      'Saúde Fácil started as a monolithic application using Next.js with an integrated API and evolved into a decoupled architecture with a Next.js frontend and Spring Boot backend. The system was designed to provide scalability, security, and high performance for healthcare appointment management.',
     technologies: [
       'nextjs',
       'react',
@@ -1105,8 +1104,7 @@ export const projectsDataEn: ProjectType[] = [
     link: 'https://consulta-facil-next.vercel.app/',
     repositoryUrl: 'https://github.com/LucasLevingston/consulta-facil',
     frontEndRepositoryUrl: 'https://github.com/LucasLevingston/consulta-facil',
-    backEndRepositoryUrl:
-      'https://github.com/LucasLevingston/consulta-facil-api',
+    backEndRepositoryUrl: 'https://github.com/LucasLevingston/consulta-facil-api',
     showEvolution: true,
     isDeveloping: true,
     thumbnail: projectImages.saudeFacil[0],
@@ -1144,10 +1142,10 @@ export const projectsDataEn: ProjectType[] = [
         startsDate: '2025-01-01',
         endsDate: '2026-01-01',
         images: [
-          projectImages.consultaFacil[0],
-          projectImages.consultaFacil[1],
-          projectImages.consultaFacil[2],
-          projectImages.consultaFacil[3],
+          projectImages.saudeFacilV1[0],
+          projectImages.saudeFacilV1[1],
+          projectImages.saudeFacilV1[2],
+          projectImages.saudeFacilV1[3],
         ],
       },
       {
